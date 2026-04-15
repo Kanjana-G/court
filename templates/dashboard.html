@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Judicial Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 100%;
+        }
+
+        .filter {
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Judicial Delay Analysis Dashboard
+</div>
+
+<div class="container">
+
+    <!-- FILTER -->
+    <div class="card filter">
+        <form method="get">
+            <label>Select Court:</label>
+            <select name="court">
+                <option value="">All</option>
+                {% for c in courts %}
+                    <option value="{{ c }}" {% if c == selected_court %}selected{% endif %}>
+                        {{ c }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Apply</button>
+        </form>
+    </div>
+
+    <!-- STATS -->
+    <div class="card">
+        <h3>Pending Cases: {{ pending_cases }}</h3>
+    </div>
+
+    <!-- GRAPHS -->
+    <div class="card">
+        <h3>Case Trend</h3>
+        <img src="/static/trend.png">
+    </div>
+
+    <div class="card">
+        <h3>Backlog</h3>
+        <img src="/static/backlog.png">
+    </div>
+
+    <div class="card">
+        <h3>Delay Analysis</h3>
+        <img src="/static/delay.png">
+    </div>
+
+    <div class="card">
+        <h3>Case Types</h3>
+        <img src="/static/type.png">
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="card">
+        <h3>Insights</h3>
+        <ul>
+            {% for i in insights %}
+                <li>{{ i }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
